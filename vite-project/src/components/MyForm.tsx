@@ -17,6 +17,11 @@ type FormSchema = z.infer<typeof formSchema>
 
 console.log(formSchema.safeParse({ name: 'John Doe', email: 333 }));
 function MyForm() {
+    //register is use to register the field in react hook form, 
+    // handleSubmit is use to handle the submit event
+    // getValues is use to get the values of the form
+    // watch is use to watch the value of the form
+    // formState is use to get the state of the form
   const { register, handleSubmit, getValues, watch , formState:{errors}} = useForm<FormSchema>({
     defaultValues: {
       name: '',
@@ -25,8 +30,9 @@ function MyForm() {
     resolver: zodResolver(formSchema),
   });
 
-  console.log(watch('name'));
-  console.log(watch('email'));
+  console.log(watch('name'));// re-render this component on input changes of name field
+//   console.log(watch('email'));
+console.log("rerender");
   const onSubmit = () => {
     console.log('data', getValues?.());
   };

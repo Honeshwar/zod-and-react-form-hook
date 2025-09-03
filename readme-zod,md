@@ -8,9 +8,6 @@
 
 Before you can do anything else, you need to define a schema. For the purposes of this guide, we'll use a simple object schema.
 
-Zod
-Zod Mini
-
 import \* as z from "zod";
 
 const Player = z.object({
